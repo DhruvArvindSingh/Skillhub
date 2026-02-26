@@ -50,55 +50,74 @@ export default function SkillList({ initialSkills, roleColor }: SkillListProps) 
   return (
     <>
       {/* Toolbar */}
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1 max-w-md">
-          <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-dim)]"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-          <input
-            type="text"
-            placeholder="Filter skills..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] py-2.5 pl-10 pr-4 text-sm text-[var(--text)] placeholder-[var(--text-dim)] outline-none transition-colors focus:border-[var(--accent)]"
-          />
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between z-20 relative">
+        <div className="relative flex-1 max-w-md group">
+          <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 opacity-0 blur transition duration-500 group-focus-within:opacity-30"></div>
+          <div className="relative flex items-center">
+            <svg
+              className="absolute left-4 text-[var(--text-dim)]"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="text"
+              placeholder="Search skills by name or tag..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded-xl border border-white/10 bg-white/5 py-3.5 pl-12 pr-4 text-sm font-medium text-white placeholder-[var(--text-dim)] backdrop-blur-md transition-all focus:border-cyan-400/50 focus:bg-white/10 focus:outline-none"
+            />
+          </div>
         </div>
-        <select
-          value={sort}
-          onChange={(e) => setSort(e.target.value as SortKey)}
-          className="cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]"
-        >
-          <option value="downloads">Most Downloaded</option>
-          <option value="stars">Most Starred</option>
-          <option value="newest">Newest</option>
-          <option value="updated">Recently Updated</option>
-          <option value="name">A → Z</option>
-        </select>
+
+        <div className="relative group min-w-[200px]">
+          <div className="absolute -inset-0.5 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 opacity-0 blur transition duration-500 group-hover:opacity-20 group-focus-within:opacity-20"></div>
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortKey)}
+            className="cursor-pointer appearance-none w-full rounded-xl border border-white/10 bg-white/5 px-5 py-3.5 text-sm font-medium text-white backdrop-blur-md transition-all hover:bg-white/10 focus:border-purple-400/50 focus:bg-white/10 focus:outline-none"
+            style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.5)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center' }}
+          >
+            <option value="downloads" className="bg-[#030014] text-white">Most Downloaded</option>
+            <option value="stars" className="bg-[#030014] text-white">Most Starred</option>
+            <option value="newest" className="bg-[#030014] text-white">Newest</option>
+            <option value="updated" className="bg-[#030014] text-white">Recently Updated</option>
+            <option value="name" className="bg-[#030014] text-white">A → Z</option>
+          </select>
+        </div>
       </div>
 
       {/* Results count */}
-      <p className="mb-4 text-sm text-[var(--text-dim)]">
-        Showing {filtered.length} of {initialSkills.length} skills
-      </p>
+      <div className="mb-6 flex items-center justify-between">
+        <p className="text-sm font-medium text-[var(--text-dim)]">
+          Showing <span className="text-white">{filtered.length}</span> of {initialSkills.length} skills
+        </p>
+        <div className="h-px w-full max-w-[calc(100%-150px)] bg-gradient-to-r from-white/10 to-transparent hidden sm:block" />
+      </div>
 
       {/* Grid */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <span className="text-4xl">🔍</span>
-          <p className="mt-3 text-lg font-medium text-[var(--text-muted)]">No skills found</p>
-          <p className="text-sm text-[var(--text-dim)]">Try a different search term</p>
+        <div className="flex flex-col items-center justify-center py-24 text-center glass rounded-3xl border-dashed border-white/10">
+          <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white/5 border border-white/10 shadow-[0_0_30px_rgba(255,255,255,0.05)] mb-6">
+            <span className="text-4xl filter grayscale opacity-50">🔍</span>
+          </div>
+          <p className="text-xl font-bold text-white mb-2 tracking-tight">No matching skills found</p>
+          <p className="text-sm text-[var(--text-muted)] max-w-sm">We couldn't find anything matching your current filters. Try adjusting your search term.</p>
+          <button
+            onClick={() => setSearch("")}
+            className="mt-6 rounded-full bg-white/5 px-6 py-2 text-sm font-medium text-white border border-white/10 hover:bg-white/10 transition-colors"
+          >
+            Clear search
+          </button>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((skill) => (
             <SkillCard
               key={skill.slug}

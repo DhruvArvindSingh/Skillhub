@@ -29,74 +29,76 @@ export default function SkillCard({ skill, roleColor, onClick }: SkillCardProps)
   return (
     <button
       onClick={onClick}
-      className="group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)] p-5 text-left transition-all duration-200 hover:border-[var(--border-hover)] hover:bg-[var(--bg-card-hover)] hover:shadow-lg hover:shadow-purple-500/5"
+      className="group relative flex flex-col overflow-hidden rounded-2xl glass glass-hover p-6 text-left transition-all duration-300 min-h-[240px]"
+      style={{
+        "--glow": `${roleColor}30`,
+      } as React.CSSProperties}
     >
-      {/* Title row */}
-      <div className="mb-2 flex items-start justify-between gap-2">
-        <h3 className="text-base font-semibold leading-tight">{skill.name}</h3>
-        <span className="shrink-0 rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-xs text-[var(--text-dim)]">
-          v{skill.version}
-        </span>
-      </div>
+      {/* Background Glow */}
+      <div
+        className="pointer-events-none absolute -top-20 -right-20 h-40 w-40 blur-[50px] opacity-10 transition-opacity duration-500 group-hover:opacity-40"
+        style={{ background: roleColor }}
+      />
 
-      {/* Summary */}
-      <p className="mb-4 line-clamp-3 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
-        {skill.summary}
-      </p>
-
-      {/* Tags */}
-      {skill.tags.length > 0 && (
-        <div className="mb-3 flex flex-wrap gap-1.5">
-          {skill.tags.slice(0, 4).map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full px-2 py-0.5 text-[10px] font-medium"
-              style={{
-                backgroundColor: `${roleColor}12`,
-                color: `${roleColor}cc`,
-              }}
-            >
-              {tag}
-            </span>
-          ))}
-          {skill.tags.length > 4 && (
-            <span className="rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-[10px] text-[var(--text-dim)]">
-              +{skill.tags.length - 4}
-            </span>
-          )}
-        </div>
-      )}
-
-      {/* Stats row */}
-      <div className="flex items-center gap-4 border-t border-[var(--border)] pt-3 text-xs text-[var(--text-dim)]">
-        <span className="flex items-center gap-1" title="Downloads">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          {formatNumber(skill.downloads)}
-        </span>
-        <span className="flex items-center gap-1" title="Stars">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-          </svg>
-          {skill.stars}
-        </span>
-        <span className="flex items-center gap-1" title="Versions">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M12 20V10" />
-            <path d="M18 20V4" />
-            <path d="M6 20v-4" />
-          </svg>
-          {skill.versions}
-        </span>
-        {skill.os.length > 0 && (
-          <span className="flex items-center gap-1" title={`Platforms: ${skill.os.join(", ")}`}>
-            💻 {skill.os.length}
+      <div className="relative z-10 flex flex-1 flex-col w-full">
+        {/* Title row */}
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <h3 className="text-xl font-bold tracking-tight text-white line-clamp-1">{skill.name}</h3>
+          <span className="shrink-0 rounded-full border border-white/10 bg-white/5 backdrop-blur-md px-2.5 py-1 text-[10px] font-bold tracking-wider text-[var(--text-muted)] uppercase">
+            v{skill.version}
           </span>
+        </div>
+
+        {/* Summary */}
+        <p className="mb-5 line-clamp-3 w-full text-sm leading-relaxed text-[var(--text-muted)]">
+          {skill.summary}
+        </p>
+
+        <div className="flex-1" />
+
+        {/* Tags */}
+        {skill.tags.length > 0 && (
+          <div className="mb-4 flex flex-wrap gap-2">
+            {skill.tags.slice(0, 3).map((tag) => (
+              <span
+                key={tag}
+                className="rounded-lg border border-white/5 px-2 py-1 text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm"
+                style={{
+                  backgroundColor: `${roleColor}15`,
+                  color: roleColor,
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+            {skill.tags.length > 3 && (
+              <span className="rounded-lg border border-white/5 bg-white/5 px-2 py-1 text-[10px] font-bold text-[var(--text-muted)] backdrop-blur-sm">
+                +{skill.tags.length - 3}
+              </span>
+            )}
+          </div>
         )}
-        <span className="ml-auto">{timeAgo(skill.updatedAt)}</span>
+
+        {/* Stats row */}
+        <div className="flex w-full items-center justify-between border-t border-white/10 pt-4 text-xs font-semibold text-[var(--text-dim)]">
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1.5 transition-colors group-hover:text-cyan-400" title="Downloads">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              {formatNumber(skill.downloads)}
+            </span>
+            <span className="flex items-center gap-1.5 transition-colors group-hover:text-amber-400" title="Stars">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              {skill.stars}
+            </span>
+          </div>
+          <span className="text-[10px] uppercase tracking-wider opacity-60">{timeAgo(skill.updatedAt)}</span>
+        </div>
       </div>
     </button>
   );
